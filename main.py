@@ -14,7 +14,7 @@ def getData():
         return
     try:
         with open(stepFileName,"r") as stepFile:
-            stepData = stepFile.read()
+            stepData = stepFile.read().split(",")
         with open(signFileName,"r") as signFile:
             signData = signFile.read()
     except FileNotFoundError:

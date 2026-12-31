@@ -1,18 +1,18 @@
 import string
 
 alpha = string.ascii_lowercase
-
+alpha *= 2
 def decode(stepStart: str, stepArray: list, signArray: list):
     message: list = []
     stepStartIndex = alpha.index(stepStart)
     pos = stepStartIndex
-    for i in range(1,len(stepArray)):
-        if signArray[i - 1] == "+":
+    for i in range(0,len(stepArray)):
+        if signArray[i] == "+":
             pos += int(stepArray[i])
-        elif signArray[i - 1] == "-":
+        elif signArray[i] == "-":
             pos -= int(stepArray[i])
         message.append(alpha[pos])
     return message
 
 if __name__ == "__main__":
-    print(decode("o",[1,2,3],["+","+","-"]))
+    print(decode("a",[0, 1, 1, 1, 1],['+', '+', '+', '-', '-']))
